@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit · Rockstar-Effie 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+
+  :root{
+    --ink:#15171C; --surface:#1E2128; --surface2:#262A33; --line:#31363F;
+    --text:#ECEAE4; --muted:#929AA6; --brand:#F2B705;
+    --done:#54B583; --block:#E5556B; --pending:#F2B705;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--ink); color:var(--text);
+    font-family:'Inter',system-ui,sans-serif; line-height:1.5;
+    -webkit-font-smoothing:antialiased; padding:32px 20px 64px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .disp{font-family:'Saira Condensed',sans-serif;font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+
+  /* header */
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+  .title{font-family:'Saira Condensed',sans-serif;font-weight:900;font-size:clamp(34px,6vw,58px);line-height:.95;text-transform:uppercase;margin:6px 0 2px}
+  .sub{color:var(--muted);font-size:15px;max-width:60ch}
+
+  /* hero countdown */
+  .hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin:26px 0 30px}
+  .count{display:flex;align-items:baseline;gap:10px}
+  .count .n{font-family:'Saira Condensed',sans-serif;font-weight:900;font-size:104px;line-height:.8;color:var(--brand)}
+  .count .u{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;color:var(--text)}
+  .dates{display:flex;gap:34px;flex-wrap:wrap}
+  .date .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .date .v{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:26px;text-transform:uppercase}
+  .date .v.warn{color:var(--brand)}
+
+  h2.sec{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+  h2.sec::before{content:"";width:18px;height:2px;background:var(--brand);display:inline-block}
+
+  /* pillar grid */
+  .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .pill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative;overflow:hidden}
+  .pill .ghost{position:absolute;right:10px;top:-14px;font-family:'Saira Condensed',sans-serif;font-weight:900;font-size:86px;color:#ffffff08;pointer-events:none}
+  .pill .wt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em}
+  .pill .nm{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;margin:2px 0 8px}
+  .pill .st{font-size:13.5px;color:var(--muted);position:relative;z-index:1}
+  .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;margin-bottom:8px}
+  .t-done{background:#54b58320;color:var(--done);border:1px solid #54b58340}
+  .t-block{background:#e5556b20;color:var(--block);border:1px solid #e5556b40}
+  .t-pend{background:#f2b70520;color:var(--pending);border:1px solid #f2b70540}
+
+  /* callout */
+  .callout{background:#e5556b12;border:1px solid #e5556b40;border-radius:12px;padding:18px 20px;margin-top:6px}
+  .callout .h{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:17px;text-transform:uppercase;color:var(--block);margin-bottom:4px}
+  .callout p{font-size:14px;color:var(--text)}
+  .callout p b{color:#fff}
+
+  /* workstreams table */
+  .ws{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .ws th,.ws td{text-align:left;padding:11px 16px;font-size:13.5px;border-bottom:1px solid var(--line)}
+  .ws th{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--surface2)}
+  .ws tr:last-child td{border-bottom:none}
+  .ws td.id{font-family:'JetBrains Mono',monospace;color:var(--muted);width:48px}
+  .dot{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+  .dot::before{content:"";width:8px;height:8px;border-radius:50%}
+  .d-done::before{background:var(--done)} .d-done{color:var(--done)}
+  .d-go::before{background:var(--brand)} .d-go{color:var(--brand)}
+  .d-ready::before{background:#7db8ff} .d-ready{color:#7db8ff}
+  .d-block::before{background:var(--block)} .d-block{color:var(--block)}
+  .blk{color:var(--muted);font-size:12.5px}
+
+  /* timeline */
+  .tl{position:relative;margin-left:6px;padding-left:24px;border-left:2px solid var(--line)}
+  .tl .row{position:relative;padding:0 0 18px}
+  .tl .row::before{content:"";position:absolute;left:-31px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--brand)}
+  .tl .row.dim::before{border-color:var(--line)}
+  .tl .d{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:16px;text-transform:uppercase;color:var(--brand)}
+  .tl .row.dim .d{color:var(--muted)}
+  .tl .f{font-size:13.5px;color:var(--text)} .tl .dep{font-size:12px;color:var(--muted)}
+
+  .foot{margin-top:30px;font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.04em;text-align:center}
+
+  @media(max-width:680px){
+    .hero{grid-template-columns:1fr;gap:18px}
+    .pillars{grid-template-columns:1fr}
+    .count .n{font-size:80px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Springtime · Walled · Single market (Argentina)</div>
+  <div class="title">Rockstar &mdash; Effie Latam 2026</div>
+  <div class="sub">"Influencers del Laburo". Cockpit de seguimiento. El cuello de botella es la data de cliente; todo lo demás avanza en paralelo.</div>
+
+  <div class="hero">
+    <div class="count"><span class="n">11</span><span class="u">días<br>al cierre</span></div>
+    <div class="dates">
+      <div class="date"><div class="k">Hoy</div><div class="v">26/6</div></div>
+      <div class="date"><div class="k">Review cliente</div><div class="v warn">3/7</div></div>
+      <div class="date"><div class="k">Submission</div><div class="v warn">7/7</div></div>
+      <div class="date"><div class="k">Inscripciones</div><div class="v">2 de 3</div></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Estado por sección del formulario</h2>
+  <div class="pillars">
+    <div class="pill"><span class="ghost">23%</span><div class="wt">SECCIÓN 1 · 23,3%</div><div class="nm">Desafío y objetivos</div><span class="tag t-block">Bloqueado</span><div class="st">Vacío. Sin objetivos no hay vara. Depende de data de cliente. Cimiento del caso.</div></div>
+    <div class="pill"><span class="ghost">23%</span><div class="wt">SECCIÓN 2 · 23,3%</div><div class="nm">Insight e idea</div><span class="tag t-pend">En curso</span><div class="st">2B (insight) ✅. 2A y 2C con borrador listo. 2C/2A redactables sin cliente.</div></div>
+    <div class="pill"><span class="ghost">23%</span><div class="wt">SECCIÓN 3 · 23,3%</div><div class="nm">Dando vida</div><span class="tag t-pend">Parcial</span><div class="st">3A/3B redactables con la mecánica. 3C (medios) depende de data de cliente.</div></div>
+    <div class="pill"><span class="ghost">30%</span><div class="wt">SECCIÓN 4 · 30%</div><div class="nm">Resultados</div><span class="tag t-block">Bloqueado</span><div class="st">Números existen pero sin fuente/fecha/metodología y sin escalón de negocio. Prioridad #1.</div></div>
+  </div>
+
+  <h2 class="sec">Debilidad estructural</h2>
+  <div class="callout">
+    <div class="h">Caso 100% engagement + marca, sin resultado de negocio</div>
+    <p>Todo lo que hay como resultado es plataforma (200M views, VTR&nbsp;+140%, ER&nbsp;+62%) y marca (Brand Lift). <b>No hay ventas, share, ni volumen.</b> Riesgo alto en Bebidas sin alcohol. La fortaleza real es la mecánica social &rarr; <b>Redes / Medios es la apuesta segura.</b></p>
+  </div>
+
+  <h2 class="sec">Workstreams</h2>
+  <table class="ws">
+    <tr><th class="id">#</th><th>Workstream</th><th>Estado</th><th>Bloqueado por</th></tr>
+    <tr><td class="id">01</td><td>Estructura del formulario + guía</td><td><span class="dot d-done">Hecho</span></td><td class="blk">—</td></tr>
+    <tr><td class="id">02</td><td>Diagnóstico del caso</td><td><span class="dot d-done">Hecho</span></td><td class="blk">—</td></tr>
+    <tr><td class="id">03</td><td>Narrativa (fortalezas)</td><td><span class="dot d-done">Hecho</span></td><td class="blk">—</td></tr>
+    <tr><td class="id">04</td><td>Research Perplexity (M1–M3)</td><td><span class="dot d-go">A disparar</span></td><td class="blk">—</td></tr>
+    <tr><td class="id">05</td><td>Pedido de data a Nati Landa</td><td><span class="dot d-go">A disparar</span></td><td class="blk">—</td></tr>
+    <tr><td class="id">06</td><td>Borradores 2A / 2C / 3A / 3B</td><td><span class="dot d-ready">Listo p/ arrancar</span></td><td class="blk">—</td></tr>
+    <tr><td class="id">07</td><td>Diferenciar respuestas por categoría</td><td><span class="dot d-ready">Listo p/ arrancar</span></td><td class="blk">—</td></tr>
+    <tr><td class="id">08</td><td>Decisión categorías (2 vs 3)</td><td><span class="dot d-block">Pendiente</span></td><td class="blk">dato de negocio</td></tr>
+    <tr><td class="id">09</td><td>S1 objetivos + S4 resultados (árbol)</td><td><span class="dot d-block">Pendiente</span></td><td class="blk">data cliente</td></tr>
+    <tr><td class="id">10</td><td>3C plan de medios + inversión</td><td><span class="dot d-block">Pendiente</span></td><td class="blk">data de medios</td></tr>
+    <tr><td class="id">11</td><td>QA + carga en Acclaim</td><td><span class="dot d-block">Pendiente</span></td><td class="blk">v1</td></tr>
+    <tr><td class="id">12</td><td>Reel (≤3 min, ≥70% trabajo real)</td><td><span class="dot d-block">Pendiente</span></td><td class="blk">piezas</td></tr>
+  </table>
+
+  <h2 class="sec">Timeline al 7/7</h2>
+  <div class="tl">
+    <div class="row"><div class="d">26–27/6</div><div class="f">Estructura · disparar Perplexity + pedido a Landa · borradores 2A/2C/3A/3B</div><div class="dep">sin bloqueo</div></div>
+    <div class="row dim"><div class="d">28–30/6</div><div class="f">Construir S1 (objetivos) y S4 (resultados) con números + fuentes · cerrar 1A</div><div class="dep">depende: data cliente</div></div>
+    <div class="row dim"><div class="d">1/7</div><div class="f">3C medios + inversión · diferenciar categorías · borrador completo v1</div><div class="dep">depende: data de medios</div></div>
+    <div class="row dim"><div class="d">2/7</div><div class="f">QA: causalidad 4B, fuentes, fechas, agency-blind, límites · check reel</div><div class="dep">v1 listo</div></div>
+    <div class="row dim"><div class="d">3/7</div><div class="f">A cliente (Nati Landa / Martin Watson)</div><div class="dep">v1 + QA</div></div>
+    <div class="row dim"><div class="d">4–6/7</div><div class="f">Correcciones · carga en Acclaim · pago e inscripciones</div><div class="dep">feedback cliente</div></div>
+    <div class="row dim"><div class="d">7/7</div><div class="f">Submission</div><div class="dep">todo cerrado</div></div>
+  </div>
+
+  <h2 class="sec">Riesgo crítico</h2>
+  <div class="callout">
+    <div class="h">Si la data de cliente no llega ~30/6, peligra el review del 3/7</div>
+    <p>Es el único punto que puede romper el plan. Por eso el <b>pedido a Nati Landa sale hoy</b>, en paralelo a todo lo demás.</p>
+  </div>
+
+  <div class="foot">Rockstar-Effie · cockpit v1 · 26 jun 2026 · publicación en GitHub Pages = paso Claude Code (pipeline aún no montado)</div>
+
+</div>
+</body>
+</html>
